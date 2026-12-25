@@ -64,26 +64,13 @@ svg.i-arrow{stroke-width:2}
 .nav-pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:linear-gradient(90deg,#46dff5,#8b5cf6);box-shadow:0 6px 22px -6px rgba(139,92,246,.8);opacity:0;transition:transform .45s cubic-bezier(.34,1.4,.64,1),width .45s cubic-bezier(.34,1.4,.64,1),opacity .25s ease}
 @media (prefers-reduced-motion:reduce){.nav-pill{transition:opacity .2s ease}}
 .hero-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;transform:translateY(-10vh)}
-/* nav logo lives inside a snow globe; negative margin keeps the nav height unchanged */
-.snow-globe{position:relative;display:block;flex:none;width:260px;height:260px;margin:-48px -40px -172px;pointer-events:none}
-/* host is 80px wider/taller than the old 180px box (globe drawn at the same size) so it can be dragged;
-   the negative margins keep its footprint in the nav at 180×40 */
-@media (max-width:720px){.snow-globe{width:180px;height:180px;margin:-33px -28px -107px}}
-.drag-hint{position:absolute;z-index:2;left:190px;top:62px;padding:7px 13px;border-radius:18px;background:#fff;color:#0a0f22;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 8px 24px -8px rgba(0,0,0,.6);animation:hint-float 2.4s ease-in-out infinite;transition:opacity .4s ease,scale .4s ease}
-/* cloud tail: two small puffs trailing toward the globe */
-.drag-hint::before,.drag-hint::after{content:"";position:absolute;border-radius:50%;background:#fff}
-.drag-hint::before{left:6px;bottom:-7px;width:12px;height:12px}
-.drag-hint::after{left:-3px;bottom:-14px;width:7px;height:7px}
-.drag-hint.is-gone{opacity:0;scale:.6}
-@keyframes hint-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
-@media (max-width:720px){.drag-hint{left:136px;top:44px;padding:5px 10px;font-size:12px}}
-@media (prefers-reduced-motion:reduce){.drag-hint{animation:none}}
 .hero-title{font-size:clamp(38px,5.6vw,72px);font-weight:700;line-height:1.02;letter-spacing:-.035em;max-width:20ch;text-wrap:balance;text-shadow:0 2px 50px rgba(0,0,0,.55)}
 .hero-title em{font-style:normal;color:var(--accent)}
 .hero-title span{white-space:nowrap} /* mobile breaks as "tu negocio / en internet", never orphaning "internet" */
 .hero-sub{margin-top:24px;max-width:560px;font-size:clamp(16px,2vw,19px);line-height:1.6;color:var(--muted)}
 .hero-actions{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.logos{text-align:center;padding:0 24px clamp(36px,6vw,64px)}
+/* bottom padding clears the floating WhatsApp button (58px + 20px offset) */
+.logos{text-align:center;padding:0 24px 92px}
 .logos-label{font-size:14px;color:var(--muted);text-shadow:0 1px 16px rgba(0,0,0,.8)}
 .logos-row{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0}
 .logo{font-size:17px;font-weight:600;color:var(--ink);text-shadow:0 1px 18px rgba(0,0,0,.85)}
@@ -166,58 +153,7 @@ svg.i-arrow{stroke-width:2}
 .plan{position:relative;display:flex;flex-direction:column;padding:32px 28px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px)}
 .plan-featured{border-color:rgba(70,223,245,.45);background:var(--glass-2)}
 .plan-tag{position:absolute;top:34px;right:28px;font-size:14px;font-weight:500;color:var(--accent)}
-.plan-promo{border:1.5px solid transparent;background:radial-gradient(90% 60% at 0% 0%,rgba(239,68,68,.25),transparent 65%) padding-box,linear-gradient(#0a0f22,#0a0f22) padding-box,conic-gradient(from var(--xa),#ef4444,#fbbf24,#22c55e,#46dff5,#ef4444) border-box;box-shadow:0 24px 70px -30px rgba(239,68,68,.6);animation:xspin 8s linear infinite}
-.plan-promo .plan-tag{top:30px;padding:4px 11px;border-radius:999px;background:linear-gradient(90deg,#ef4444,#f97316);color:#fff;font-size:13px;font-weight:700}
-.plan-promo .plan-price strong{background:linear-gradient(90deg,#fbbf24,#f97316 45%,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent}
-.plan-promo .btn{background:linear-gradient(90deg,#ef4444,#f97316);border-color:transparent;color:#fff}
-.plan-price s{margin-left:6px;color:var(--muted-2)}
-/* ---------- Christmas promo: red / gold / green with a rotating gradient border ---------- */
-@property --xa{syntax:'<angle>';inherits:false;initial-value:0deg}
-@keyframes xspin{to{--xa:360deg}}
-.promo{display:inline-flex;align-items:center;gap:10px;margin:clamp(20px,6vh,64px) 0 28px;padding:7px 16px 7px 7px;border-radius:999px;border:1.5px solid transparent;background:linear-gradient(#0a0f22,#0a0f22) padding-box,conic-gradient(from var(--xa),#ef4444,#fbbf24,#22c55e,#46dff5,#ef4444) border-box;font-size:15px;color:var(--ink);box-shadow:0 0 40px -8px rgba(239,68,68,.55);animation:xspin 4s linear infinite;transition:transform .2s ease}
-.promo:hover{transform:translateY(-2px)}
-.promo strong{color:#fbbf24}
-.promo-tag{padding:4px 11px;border-radius:999px;background:linear-gradient(90deg,#ef4444,#f97316);color:#fff;font-size:13px;font-weight:700}
-.promo svg.i{width:16px;height:16px}
-@media (max-width:560px){.promo{flex-wrap:wrap;justify-content:center;border-radius:18px;padding:10px 14px}}
-.xmas{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
-.xmas-card{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,4vw,56px);align-items:center;padding:clamp(28px,4vw,52px);border-radius:var(--radius-lg);border:1.5px solid transparent;background:radial-gradient(80% 120% at 0% 0%,rgba(239,68,68,.32),transparent 60%) padding-box,radial-gradient(70% 110% at 100% 100%,rgba(34,197,94,.26),transparent 60%) padding-box,linear-gradient(#0a0f22,#0a0f22) padding-box,conic-gradient(from var(--xa),#ef4444,#fbbf24,#22c55e,#46dff5,#ef4444) border-box;box-shadow:0 30px 90px -30px rgba(239,68,68,.45);animation:xspin 8s linear infinite}
-.xmas-badge{display:inline-block;padding:6px 13px;border-radius:999px;background:linear-gradient(90deg,#ef4444,#f97316);color:#fff;font-size:13px;font-weight:700}
-/* sticker: tilted, hard shadow, gentle wiggle */
-.xmas-crazy{display:block;width:fit-content;margin-top:18px;padding:6px 16px;border-radius:12px;background:#fbbf24;color:#1a0d00;font-size:clamp(22px,2.8vw,30px);font-weight:800;letter-spacing:-.02em;box-shadow:5px 5px 0 #ef4444;transform:rotate(-3deg);animation:wiggle 2.6s ease-in-out infinite}
-@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(2deg) scale(1.05)}}
-.xmas h2 em{font-style:normal;background:linear-gradient(90deg,#22c55e,#46dff5);-webkit-background-clip:text;background-clip:text;color:transparent}
-.xmas-sub{margin-top:12px;font-size:17px;color:var(--muted)}
-.xmas-countdown{margin:-12px 0 24px;font-size:15px;font-weight:600;color:#fbbf24}
-.xmas-countdown b{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;background:rgba(251,191,36,.12);font-variant-numeric:tabular-nums}
-/* Santa's sleigh (src/christmas.js): glowing cream silhouette with a golden trail */
-.santa{position:fixed;top:0;left:0;z-index:0;width:clamp(170px,20vw,260px);opacity:0;pointer-events:none;filter:drop-shadow(0 0 6px rgba(251,191,36,.85)) drop-shadow(0 0 18px rgba(251,191,36,.4))}
-.santa svg{display:block;width:100%;height:auto;fill:#fff6dc;overflow:visible}
-.santa .line{fill:none;stroke:#fff6dc;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.santa-trail{position:absolute;right:100%;top:78%;width:180%;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(251,191,36,.15) 40%,rgba(255,246,220,.9));filter:blur(1px)}
 .price-note{display:block;margin-top:6px;font-size:12.5px;font-weight:400;line-height:1.45;color:var(--muted-2)}
-.xmas .price-note{margin:-16px 0 22px;font-size:13px;color:var(--muted)}
-.plan-until{display:block;margin-top:8px;font-size:14px;font-weight:600;color:#fbbf24}
-.xmas h2{margin-top:22px;font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
-.xmas-price{margin:18px 0 26px;display:flex;align-items:baseline;gap:14px;color:var(--muted)}
-.xmas-price s{font-size:20px}
-.xmas-price strong{font-size:clamp(46px,6vw,68px);font-weight:800;letter-spacing:-.035em;line-height:1;background:linear-gradient(90deg,#fbbf24,#f97316 45%,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn-xmas{background:linear-gradient(90deg,#ef4444,#f97316);color:#fff;box-shadow:0 12px 32px -10px rgba(239,68,68,.75)}
-/* tab pill indicator: the pill slides with a slight overshoot, like a spring */
-.tabs-list{position:relative;display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line-strong)}
-.tabs-pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:linear-gradient(90deg,#22c55e,#16a34a);box-shadow:0 6px 20px -6px rgba(34,197,94,.75);transition:transform .45s cubic-bezier(.34,1.4,.64,1),width .45s cubic-bezier(.34,1.4,.64,1)}
-.tabs-list button{position:relative;z-index:1;padding:8px 16px;border:0;border-radius:999px;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s ease}
-.tabs-list button:hover,.tabs-list button[aria-selected="true"]{color:#fff}
-.tabs-list button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.tabs-panel{margin-top:22px;min-height:150px;animation:tabin .3s ease}
-@keyframes tabin{from{opacity:0;transform:translateY(6px)}}
-.tabs-panel ul{list-style:none;display:grid;gap:12px;font-size:16px}
-.tabs-panel li{display:flex;gap:10px}
-.tabs-panel li svg.i{flex:none;width:18px;height:18px;margin-top:3px;stroke-width:2.2;color:#22c55e}
-.tabs-panel p{font-size:16px;line-height:1.6;color:var(--muted)}
-@media (max-width:980px){.xmas-card{grid-template-columns:1fr}}
-@media (max-width:400px){.tabs-list button{padding:8px 11px;font-size:13px}}
-@media (prefers-reduced-motion:reduce){.promo,.xmas-card,.plan-promo,.xmas-crazy{animation:none}.tabs-pill{transition:none}.tabs-panel{animation:none}}
 .plan h3{font-size:20px;font-weight:650;letter-spacing:-.01em}
 .plan-desc{margin-top:8px;font-size:15px;line-height:1.55;color:var(--muted)}
 .plan-price{margin:28px 0 24px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
@@ -226,7 +162,7 @@ svg.i-arrow{stroke-width:2}
 .plan li{display:flex;gap:10px}
 .plan li svg.i{flex:none;width:18px;height:18px;margin-top:2px;stroke-width:2;color:var(--accent)}
 .plan .btn{margin-top:auto;justify-content:center}
-.more-link{margin-top:28px;text-align:center}
+.more-link{margin-top:28px;text-align:center;line-height:1.6;color:var(--muted)}
 .more-link a{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--accent);text-shadow:0 1px 16px rgba(4,6,15,.9)}
 .more-link a:hover{text-decoration:underline;text-underline-offset:4px}
 .more-link svg.i{width:18px;height:18px}
@@ -264,6 +200,7 @@ svg.i-arrow{stroke-width:2}
 .cta-card .hero-actions{margin-top:0}
 .ig-card{display:flex;align-items:center;gap:22px;max-width:760px;margin:20px auto 0;padding:24px 28px;border-radius:var(--radius-lg);background:var(--glass-2);border:1px solid var(--line-strong)}
 .ig-icon{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;color:#fff;background:linear-gradient(45deg,#f58529,#dd2a7b 45%,#8134af 75%,#515bd4)}
+.tt-icon{background:#000;border:1px solid var(--line-strong)}
 .ig-icon svg.i{width:28px;height:28px}
 .ig-copy{flex:1;min-width:0}
 .ig-copy .eyebrow{margin-bottom:4px}
@@ -296,14 +233,14 @@ svg.i-arrow{stroke-width:2}
 }
 @media (max-width:720px){
   .nav-links{display:none}
+  .logos-row{gap:6px 18px}
+  .logo+.logo::before{content:none} /* a wrapped line must not start with a slash */
   .nav{padding:18px 20px}
   .section{padding:clamp(64px,16vw,110px) 20px}
 }
 @media (max-width:560px){
   .feature-grid,.stats{grid-template-columns:1fr}
   .card-icon{margin-bottom:20px}
-  .logos-row{gap:6px 18px}
-  .logo+.logo::before{content:none} /* a wrapped line must not start with a slash */
   .hero-actions{width:100%}
   .hero-actions .btn{flex:1;justify-content:center}
   .cta-card{padding:40px 22px}
