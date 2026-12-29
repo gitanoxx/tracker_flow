@@ -44,6 +44,7 @@
 <div class="page" id="top">
   <!-- SECTION 1 · HERO -->
   <header class="hero">
+    <a class="promo-bar" href="#sorteo"><strong>Próximo sorteo para emprendedores.</strong> <span>Síguenos</span></a>
     <nav class="nav" aria-label="Principal">
       <a href="#top" class="brand"><img src="/assets/trackerflow-logo.webp" alt="Trackerflow" width="800" height="198"></a>
       <div class="nav-links">
@@ -78,6 +79,41 @@
       </div>
     </div>
   </header>
+
+  <!-- SORTEO: update the three "Por anunciar" values when the giveaway is confirmed -->
+  <section class="section raffle" id="sorteo" aria-labelledby="sorteo-title">
+    <div class="ticket" data-reveal>
+      <div class="ticket-main">
+        <div class="ticket-copy">
+          <p class="ticket-soon">Próximamente</p>
+          <h2 id="sorteo-title">Gran sorteo para emprendedores</h2>
+          <p>Estamos preparando algo para impulsar tu negocio. Síguenos y entérate primero.</p>
+          <div class="ticket-actions">
+            <a class="btn btn-dark" href="https://www.instagram.com/trackerflow.cl/" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Instagram</a>
+            <a class="btn btn-dark" href="https://www.tiktok.com/@trackerflow.cl" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.917v4.034a9.948 9.948 0 0 1-5-1.951v4.5a6.5 6.5 0 1 1-8-6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z"/></svg>TikTok</a>
+          </div>
+        </div>
+        <svg class="ticket-gift" viewBox="0 0 260 260" aria-hidden="true">
+          <path d="M22 168C-6 128 62 78 130 78" fill="none" stroke="#03161c" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <g class="gift-float">
+            <path d="M130 84C104 84 78 70 84 50c6-19 38-8 46 34Z" fill="#6d4aff" stroke="#03161c" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M130 84c26 0 52-14 46-34-6-19-38-8-46 34Z" fill="#6d4aff" stroke="#03161c" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="66" y="116" width="128" height="94" rx="8" fill="#f3f6ff" stroke="#03161c" stroke-width="5"/>
+            <rect x="54" y="84" width="152" height="36" rx="8" fill="#fff" stroke="#03161c" stroke-width="5"/>
+            <path d="M116 84h28v126h-28z" fill="#6d4aff" stroke="#03161c" stroke-width="5"/>
+          </g>
+          <path d="M22 168c24 36 128 32 186-6 44-30 44-66 8-78" fill="none" stroke="#03161c" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="222" cy="150" r="11" fill="#f3f6ff" stroke="#03161c" stroke-width="5"/>
+          <path d="M34 62v20M24 72h20M218 26v16M210 34h16M40 214v14M33 221h14" stroke="#03161c" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <dl class="ticket-stub">
+        <div><dt>Fecha</dt><dd>Por anunciar</dd></div>
+        <div><dt>Premio</dt><dd>Por anunciar</dd></div>
+        <div><dt>Bases</dt><dd>Por anunciar</dd></div>
+      </dl>
+    </div>
+  </section>
 
   <!-- SECTION 2 · SERVICIOS -->
   <section class="section features" id="servicios">
@@ -231,7 +267,46 @@
     </button>
   </section>
 
-  <!-- SECTION 4 · CTA + FOOTER -->
+  <!-- SECTION 4 · REDES -->
+  <section class="section social" id="redes">
+    <iframe class="social-video" data-reveal src="https://www.instagram.com/reel/Dhg3nm8Ky4t/embed/" title="Reel de Trackerflow en Instagram" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" scrolling="no" allowfullscreen></iframe>
+    <div class="social-copy">
+      <span class="eyebrow" data-reveal>Nuestras redes</span>
+      <h2 data-reveal style="--rd:90ms">Mira lo que estamos creando</h2>
+      <p data-reveal style="--rd:180ms">Compartimos reels, proyectos y novedades. Ahí también anunciaremos el sorteo.</p>
+      <div class="ig-card" id="instagram" data-reveal style="--rd:120ms">
+        <span class="ig-icon" aria-hidden="true">
+          <svg class="i" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+        </span>
+        <div class="ig-copy">
+          <span class="eyebrow">Instagram</span>
+          <h3>@trackerflow.cl</h3>
+          <p>Síguenos y entérate de nuestras novedades.</p>
+        </div>
+        <a class="btn btn-outline" href="https://www.instagram.com/trackerflow.cl/" target="_blank" rel="noopener noreferrer">
+          Seguir en Instagram
+          <svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="ig-card" id="tiktok" data-reveal style="--rd:120ms">
+        <span class="ig-icon tt-icon" aria-hidden="true">
+          <svg class="i" viewBox="0 0 24 24"><path d="M21 7.917v4.034a9.948 9.948 0 0 1-5-1.951v4.5a6.5 6.5 0 1 1-8-6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z"/></svg>
+        </span>
+        <div class="ig-copy">
+          <span class="eyebrow">TikTok</span>
+          <h3>@trackerflow.cl</h3>
+          <p>Mira nuestros videos y lo que estamos creando.</p>
+        </div>
+        <a class="btn btn-outline" href="https://www.tiktok.com/@trackerflow.cl" target="_blank" rel="noopener noreferrer">
+          Seguir en TikTok
+          <svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 · CTA + FOOTER -->
   <section class="section cta" id="contacto">
     <div class="cta-card">
       <span class="eyebrow" data-reveal style="--rd:60ms">Hablemos</span>
@@ -244,36 +319,6 @@
         </a>
         <a class="btn btn-outline" href="tel:+56940053245">Llamar al +56 9 4005 3245</a>
       </div>
-    </div>
-
-    <div class="ig-card" id="instagram" data-reveal style="--rd:120ms">
-      <span class="ig-icon" aria-hidden="true">
-        <svg class="i" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
-      </span>
-      <div class="ig-copy">
-        <span class="eyebrow">Instagram</span>
-        <h3>@trackerflow.cl</h3>
-        <p>Síguenos y entérate de nuestras novedades.</p>
-      </div>
-      <a class="btn btn-outline" href="https://www.instagram.com/trackerflow.cl/" target="_blank" rel="noopener noreferrer">
-        Seguir en Instagram
-        <svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-    </div>
-
-    <div class="ig-card" id="tiktok" data-reveal style="--rd:120ms">
-      <span class="ig-icon tt-icon" aria-hidden="true">
-        <svg class="i" viewBox="0 0 24 24"><path d="M21 7.917v4.034a9.948 9.948 0 0 1-5-1.951v4.5a6.5 6.5 0 1 1-8-6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z"/></svg>
-      </span>
-      <div class="ig-copy">
-        <span class="eyebrow">TikTok</span>
-        <h3>@trackerflow.cl</h3>
-        <p>Mira nuestros videos y lo que estamos creando.</p>
-      </div>
-      <a class="btn btn-outline" href="https://www.tiktok.com/@trackerflow.cl" target="_blank" rel="noopener noreferrer">
-        Seguir en TikTok
-        <svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
     </div>
 
     <footer class="footer">
